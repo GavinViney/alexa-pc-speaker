@@ -53,9 +53,11 @@ spotifyd 0.4.x no longer accepts username/password in the config — Spotify dep
 
 ```powershell
 Stop-ScheduledTask -TaskName "alexa-pc-speaker"
-.\bin\spotifyd.exe --config-path .\spotifyd.toml authenticate
+.\bin\spotifyd.exe authenticate --config-path .\spotifyd.toml
 Start-ScheduledTask -TaskName "alexa-pc-speaker"
 ```
+
+Subcommand comes before its options — clap parser requires this order, `spotifyd --config-path X authenticate` is rejected.
 
 The authenticate step prints a URL and a code — open the URL, enter the code, approve. Credentials get cached (encrypted) in `./cache/`, and the daemon uses them on every subsequent start.
 

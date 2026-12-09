@@ -20,3 +20,8 @@ desktop.ini
 
 # Local notes
 NOTES.local.md
+
+# go-librespot sidecar tried as an alternative backend — audio-key denial
+# matched spotifyd, so not shipping it. Keep the dir out of git.
+go-librespot/
+*.log

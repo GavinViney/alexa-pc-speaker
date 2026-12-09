@@ -3,6 +3,28 @@
 > Turn a Windows PC into a Spotify Connect endpoint that Alexa can address by name.
 > No Alexa app on the PC. No Amazon software. Just a daemon and a scheduled task.
 
+## ⚠ Known blocker — read before investing time
+
+As of December 2026, on dogfood on a confirmed Spotify Premium account:
+
+- The installer builds spotifyd cleanly and the daemon registers as a Spotify Connect device.
+- The device **appears** in the Spotify Connect menu and **accepts** play commands.
+- Spotify's **audio-key service refuses to return AES decryption keys**, so no audio actually plays. Log shows `error audio key 0 1` → `Service unavailable { audio key error }` on every track.
+- Re-running `spotifyd authenticate` with a cleared cache does not help, and Spotify starts rate-limiting the device.
+- We tested [go-librespot](https://github.com/devgianlu/go-librespot) as a second, independent Spotify Connect client (different OAuth client_id, different language, different maintainer). **Same audio-key denial.** The failure is not client-side.
+
+This pattern is reported across multiple librespot-based projects through 2025 and 2026 without a published fix:
+- [librespot #1236](https://github.com/librespot-org/librespot/issues/1236) — same error since 2023
+- [Mopidy August 2026](https://discourse.mopidy.com/t/mopidy-spotify-not-working-gstreamer-no-resource-found/6324) — Login5 INVALID_CREDENTIALS pattern
+- [Spotizerr October 2025](https://lavaforge.org/spotizerr/spotizerr/issues/16) — audio key code 1
+- [Music Assistant thread](https://community.home-assistant.io/t/music-assistant-no-audio-librespot/919204)
+
+Most likely cause: Spotify is tightening audio-key endpoint entitlement checks against open-source Connect clients (i.e. device attestation / signed-binary verification). Register works, play commands work, decryption keys don't.
+
+This repo stays public and MIT because (a) the installer is real and correct for what it does, (b) the code is a useful reference if Spotify's policy changes, and (c) landing here with a search query deserves a clear "don't spend hours on this" instead of silence.
+
+Full build log and diagnostic walk-through: [Turn your PC into an Alexa speaker without the app](https://www.indigo-nx.com/journal/turn-your-pc-into-an-alexa-speaker-without-the-app-2026-12-09).
+
 ## What this is
 
 A small open-source installer that builds and configures [spotifyd](https://github.com/Spotifyd/spotifyd) as a Spotify Connect receiver on Windows, then wires it into Task Scheduler so it starts at logon. The PC shows up in your Spotify device list, and — because Alexa can play Spotify by device name — you can say:

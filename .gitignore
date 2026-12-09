@@ -1,0 +1,22 @@
+# Build artefacts
+build/
+bin/*.exe
+bin/*.pdb
+
+# Config with secrets
+spotifyd.toml
+cache/
+
+# Rust build output
+target/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Local notes
+NOTES.local.md

@@ -1,0 +1,50 @@
+# spotifyd configuration for alexa-pc-speaker
+# https://docs.spotifyd.rs/config/File.html
+#
+# After editing, restart the scheduled task:
+#   Stop-ScheduledTask -TaskName "alexa-pc-speaker"
+#   Start-ScheduledTask -TaskName "alexa-pc-speaker"
+
+[global]
+# The name Alexa and Spotify see this device as.
+# Keep it short and speakable — "Bench", "Studio", "Workshop PC".
+device_name = "__DEVICE_NAME__"
+
+# Audio backend. Rodio uses the Windows default audio API (WASAPI).
+backend = "rodio"
+
+# Specific output device (optional).
+# If unset, uses the Windows default playback device.
+# To list devices: run `spotifyd.exe --backend rodio --help`
+# device = "Speakers (Realtek)"
+
+# Audio quality.
+# 96, 160, or 320 kbps. 320 is Premium-only "Very High" and the honest pick for PC speakers.
+bitrate = 320
+
+# Volume behaviour.
+# "softvol" applies volume in software before sending to the audio backend.
+# "alsa_linear" is Linux-only; on Windows stick to "softvol".
+volume_controller = "softvol"
+
+# Initial volume on daemon start (0-100).
+initial_volume = "60"
+
+# Normalisation — levels loud and quiet tracks, matches Spotify app default.
+volume_normalisation = true
+normalisation_pregain = -10
+
+# Device type — "computer" tells Spotify Connect clients to show a PC icon.
+# Other options: speaker, tablet, tv, avr, stb, audio_dongle
+device_type = "computer"
+
+# Cache directory — stores encrypted auth credentials + optional audio cache.
+# Credentials cache means you only enter your Spotify password once.
+cache_path = "__CACHE_PATH__"
+
+# Use the cache to persist login credentials across restarts.
+use_keyring = false
+
+# How long before the device disconnects after inactivity (minutes).
+# 0 = never disconnect. Useful for always-available speakers.
+# device_idle_check_interval = 0

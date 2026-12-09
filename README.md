@@ -1,0 +1,87 @@
+# alexa-pc-speaker
+
+> Turn a Windows PC into a Spotify Connect endpoint that Alexa can address by name.
+> No Alexa app on the PC. No Amazon software. Just a daemon and a scheduled task.
+
+## What this is
+
+A small open-source installer that builds and configures [spotifyd](https://github.com/Spotifyd/spotifyd) as a Spotify Connect receiver on Windows, then wires it into Task Scheduler so it starts at logon. The PC shows up in your Spotify device list, and — because Alexa can play Spotify by device name — you can say:
+
+> *"Alexa, play [song] on Bench PC"*
+
+and the audio comes out of the PC's speakers. No Amazon-branded software runs on the machine.
+
+## What it isn't
+
+- **Not** an Alexa Voice Service (AVS) client. The PC doesn't listen for "Alexa."
+- **Not** a Bluetooth bridge. Audio travels Spotify → PC over Wi-Fi, not Echo → PC over Bluetooth.
+- **Not** a general audio-routing tool. Alexa addresses the PC *through Spotify*. Non-Spotify Alexa audio (podcasts via Amazon Music, Audible books, her voice replies) does not route here.
+
+## Requirements
+
+- Windows 10 or 11
+- Spotify Premium (Spotify Connect is Premium-only)
+- About 2 GB of disk for the Rust toolchain on first install
+- An Alexa account with Spotify linked (one-time, in the Alexa app)
+
+## How it works
+
+1. `setup.ps1` installs the Rust toolchain if missing (via official `rustup-init`)
+2. Clones [Spotifyd/spotifyd](https://github.com/Spotifyd/spotifyd) and builds the Windows binary
+3. Copies the binary to `bin/spotifyd.exe`
+4. Writes a `spotifyd.toml` config from your answers (device name, bitrate, cache dir)
+5. Registers a Windows Task Scheduler entry that runs spotifyd at user logon, hidden window
+6. Starts the task
+
+First-time install is 30–40 minutes (mostly the cargo build). Subsequent rebuilds cache well.
+
+## Install
+
+```powershell
+.\setup.ps1
+```
+
+## Uninstall
+
+```powershell
+.\uninstall.ps1
+```
+
+Removes the scheduled task and the binary. Leaves the Rust toolchain alone — you likely want it for other things.
+
+## Device name
+
+Pick something speakable. Alexa's voice recognition does better with short, phonetically clean names:
+
+- "Bench" or "Studio" — single word, clear
+- "Workshop PC" — two words, clear
+- Avoid special characters, numbers, punctuation
+
+Change later by editing `spotifyd.toml` and restarting the task.
+
+## Audio output
+
+By default spotifyd uses the Windows system default playback device. If you want it pinned to a specific output (e.g., your monitor speakers vs. a USB DAC), set `device` in `spotifyd.toml`. The template has the syntax.
+
+## Honest limits
+
+- **Spotify only.** Non-Spotify Alexa audio routes nowhere.
+- **Spotify Premium required.** Spotify Connect gates on Premium — spotifyd is not a workaround.
+- **LAN zeroconf discovery doesn't work on Windows librespot.** Authentication is credential-based, so the PC shows in Spotify's cloud device list rather than appearing via mDNS. Functionally identical for this use case; worth knowing if you're troubleshooting.
+- **Rust toolchain footprint.** ~2 GB on disk the first time. Reusable for other Rust projects.
+
+## Why this exists
+
+Alexa can address Spotify Connect devices by name. Any PC can be a Spotify Connect device if it runs spotifyd. The two facts don't meet because spotifyd ships no official Windows binary and the setup involves a Rust toolchain, a config file, and a scheduled task. This installer closes the gap in one command.
+
+Written because [indigo-nx.com](https://www.indigo-nx.com) needed it and there wasn't a packaged Windows version. Published under MIT because someone else will need the same thing.
+
+## License
+
+MIT — see `LICENSE`.
+
+## Credits
+
+- [Spotifyd](https://github.com/Spotifyd/spotifyd) — the daemon itself
+- [librespot](https://github.com/librespot-org/librespot) — the Spotify Connect library spotifyd uses
+- Not affiliated with Amazon, Spotify, or the Spotifyd project. This is just an installer around their work.

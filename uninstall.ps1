@@ -1,4 +1,4 @@
-# alexa-pc-speaker — uninstall
+# alexa-pc-speaker -- uninstall
 #
 # Removes the Scheduled Task, the built binary, and the local config/cache.
 # Does NOT touch the Rust toolchain (you probably want it for other things).
@@ -10,7 +10,7 @@ $RepoRoot = $PSScriptRoot
 $TaskName = "alexa-pc-speaker"
 
 Write-Host ""
-Write-Host "alexa-pc-speaker — uninstall" -ForegroundColor Cyan
+Write-Host "alexa-pc-speaker -- uninstall" -ForegroundColor Cyan
 Write-Host ""
 
 # Scheduled task
@@ -21,7 +21,7 @@ if ($Existing) {
     Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
     Write-Host "  Removed." -ForegroundColor Green
 } else {
-    Write-Host "[1/3] No Scheduled Task '$TaskName' found — skipping." -ForegroundColor DarkGray
+    Write-Host "[1/3] No Scheduled Task '$TaskName' found -- skipping." -ForegroundColor DarkGray
 }
 
 # Binary
@@ -31,7 +31,7 @@ if (Test-Path $Binary) {
     Remove-Item $Binary -Force
     Write-Host "  Removed." -ForegroundColor Green
 } else {
-    Write-Host "[2/3] No binary at bin\spotifyd.exe — skipping." -ForegroundColor DarkGray
+    Write-Host "[2/3] No binary at bin\spotifyd.exe -- skipping." -ForegroundColor DarkGray
 }
 
 # Config + cache
@@ -43,7 +43,7 @@ if ((Test-Path $Config) -or (Test-Path $Cache)) {
     if (Test-Path $Cache) { Remove-Item $Cache -Recurse -Force }
     Write-Host "  Removed." -ForegroundColor Green
 } else {
-    Write-Host "[3/3] No config or cache to remove — skipping." -ForegroundColor DarkGray
+    Write-Host "[3/3] No config or cache to remove -- skipping." -ForegroundColor DarkGray
 }
 
 Write-Host ""

@@ -7,7 +7,7 @@
 
 [global]
 # The name Alexa and Spotify see this device as.
-# Keep it short and speakable — "Bench", "Studio", "Workshop PC".
+# Keep it short and speakable - "Bench", "Studio", "Workshop PC".
 device_name = "__DEVICE_NAME__"
 
 # Audio backend. Rodio uses the Windows default audio API (WASAPI).
@@ -27,23 +27,20 @@ bitrate = 320
 # "alsa_linear" is Linux-only; on Windows stick to "softvol".
 volume_controller = "softvol"
 
-# Initial volume on daemon start (0-100).
-initial_volume = "60"
+# Initial volume on daemon start (0-100, numeric per spotifyd 0.4.x).
+initial_volume = 60
 
-# Normalisation — levels loud and quiet tracks, matches Spotify app default.
+# Normalisation - levels loud and quiet tracks, matches Spotify app default.
 volume_normalisation = true
 normalisation_pregain = -10
 
-# Device type — "computer" tells Spotify Connect clients to show a PC icon.
+# Device type - "computer" tells Spotify Connect clients to show a PC icon.
 # Other options: speaker, tablet, tv, avr, stb, audio_dongle
 device_type = "computer"
 
-# Cache directory — stores encrypted auth credentials + optional audio cache.
-# Credentials cache means you only enter your Spotify password once.
+# Cache directory - stores encrypted auth credentials + optional audio cache.
+# After first login via `spotifyd authenticate` the credentials live here.
 cache_path = "__CACHE_PATH__"
-
-# Use the cache to persist login credentials across restarts.
-use_keyring = false
 
 # How long before the device disconnects after inactivity (minutes).
 # 0 = never disconnect. Useful for always-available speakers.

@@ -41,6 +41,24 @@ First-time install is 30–40 minutes (mostly the cargo build). Subsequent rebui
 .\setup.ps1
 ```
 
+Interactive by default (prompts for device name). Non-interactive:
+
+```powershell
+.\setup.ps1 -DeviceName "Bench"
+```
+
+### One-time Spotify authentication
+
+spotifyd 0.4.x no longer accepts username/password in the config — Spotify deprecated that auth path. You log in once via an OAuth flow:
+
+```powershell
+Stop-ScheduledTask -TaskName "alexa-pc-speaker"
+.\bin\spotifyd.exe --config-path .\spotifyd.toml authenticate
+Start-ScheduledTask -TaskName "alexa-pc-speaker"
+```
+
+The authenticate step prints a URL and a code — open the URL, enter the code, approve. Credentials get cached (encrypted) in `./cache/`, and the daemon uses them on every subsequent start.
+
 ## Uninstall
 
 ```powershell
